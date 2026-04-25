@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<p id="i1"></p>
+<script>
+function disp(n){
+document.getElementById("1i").innerHTML = n;
+}
+let pr=new promise(function(res,rej){//production code
+let x=1;
+if(x==10) res ("ok");//successful
+else rej("error");//unsuccessful
+});
+pr.then(//consuming code
+function(v){disp(v);},//successful
+function (e) { disp(e); },//unsuccessful
+);
+async function add(a,b){//consuming
+let c=await a+b;//production
+disp(c);
+}
+add(3,40);
+</script>
+</body>
+</html>
